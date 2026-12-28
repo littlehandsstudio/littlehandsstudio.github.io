@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Little Hands Studio</title>
-<meta name="claude:search" content="Home page of Little Hands Studio, a Brazilian indie game studio. The opening is the studio's five-finger hand, whose fingers stretch toward the pointer and play notes. Below: the list of games, each linking to its own page, a short about section, and contact. Portuguese, English and Spanish.">
+<meta name="claude:search" content="Home page of Little Hands Studio, a Brazilian indie game studio. The opening is the studio's five-finger hand, drawn in silver, which reflects light toward the pointer and plays notes when touched. Below: the list of games, each linking to its own page, a short about section, and contact. Portuguese, English and Spanish.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Little Hands Studio é um estúdio brasileiro independente de jogos. Conheça nossos jogos.">
-<meta name="theme-color" content="#4a1ac4">
+<meta name="theme-color" content="#08090c">
 <link rel="canonical" href="https://littlehandsstudio.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://littlehandsstudio.github.io/">
 <meta property="og:title" content="Little Hands Studio">
-<meta property="og:description" content="Mãos pequenas, planos grandes. Estúdio brasileiro independente de jogos.">
+<meta property="og:description" content="Mãos pequenas? Só no nome. Estúdio brasileiro independente de jogos.">
 <meta property="og:image" content="https://littlehandsstudio.github.io/assets/marca/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fontes/lilita.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
 <header class="topo">
@@ -27,13 +27,18 @@
 
 <main>
 <section class="abre" id="inicio">
+ <canvas id="poeira" aria-hidden="true"></canvas>
  <div class="miolo">
   <div class="bloco">
-   <h1 data-t="h1">Mãos pequenas, planos grandes.</h1>
+   <h1 data-t="h1">Mãos pequenas? Só no nome.</h1>
    <p data-t="sub">Somos um estúdio brasileiro independente. Criamos jogos, cada um com o seu próprio mundo.</p>
    <a class="botao" href="#jogos" data-t="ver">Ver os jogos</a>
   </div>
-  <svg id="mao" viewBox="548 -110 574 950" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d5dcec"/><stop offset="1" stop-color="#a3adc9"/></linearGradient></defs></svg>
+  <svg id="mao" viewBox="548 -110 574 950" aria-hidden="true"><defs>
+    <linearGradient id="prata" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef2f9"/><stop offset=".45" stop-color="#aab4c8"/><stop offset="1" stop-color="#6d778c"/></linearGradient>
+    <linearGradient id="aco" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8590a6"/><stop offset=".5" stop-color="#4d566a"/><stop offset="1" stop-color="#2c3240"/></linearGradient>
+    <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="700" cy="200" r="300"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   </defs></svg>
  </div>
 </section>
 
@@ -43,7 +48,8 @@
 
 <section class="faixa estudio" id="estudio">
  <div class="miolo">
-  <div><h2 data-t="eT">O estúdio</h2><p data-t="eP">Little Hands Studio é independente e feito no Brasil. Desenhamos, programamos e testamos cada jogo aqui, do primeiro rascunho ao lançamento.</p></div>
+  <h2 data-t="eT">O estúdio</h2>
+  <div><p data-t="eP">Little Hands vem de Mãozinha, o apelido de quem criou o estúdio. É ironia: as mãos são enormes.</p><p data-t="eP2">Somos independentes e feitos no Brasil. Desenhamos, programamos e testamos cada jogo aqui, do primeiro rascunho ao lançamento.</p></div>
  </div>
 </section>
 
@@ -63,7 +69,7 @@
 </section>
 </main>
 <script src="site.js"></script>
-<script src="jogos.js?v=4"></script>
-<script src="casa.js?v=4"></script>
+<script src="jogos.js?v=5"></script>
+<script src="casa.js?v=5"></script>
 </body>
 </html>

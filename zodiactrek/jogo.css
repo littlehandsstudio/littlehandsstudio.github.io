@@ -2,15 +2,15 @@
 @font-face{font-family:Cinzel;font-weight:700;src:url(assets/fontes/cinzel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Cinzel Decorative";font-weight:700;src:url(assets/fontes/cinzel-decorative.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Signos;src:url(assets/fontes/signos.woff2) format("woff2");font-display:swap;unicode-range:U+2648-2653}
-:root{--noite:#100c24;--ouro:#ffd98a;--bronze:#8a6234;--ciano:#ffd98a}
-body{color:#f7f1e6}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--ouro);line-height:1.15}
+:root{--fundo:#100c24;--ouro:#ffd98a;--bronze:#8a6234;--prata:#ffd98a;--fio:#3b2f5e;--apoio:#ddd2c4}
+body{color:#f7f1e6;font-family:Nunito,system-ui,sans-serif;font-weight:500}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:0;font-weight:700;color:var(--ouro);line-height:1.15}
 h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(32px,4.4vw,54px);line-height:1.1}
 .topo{background:rgb(16 12 36/.9)}
 .topo select{background:#2b2350}
 .botao{background:linear-gradient(#ffe2a0,#d9a24a);color:#2b1908;font:700 19px/1.1 Cinzel,Georgia,serif;border-radius:8px;box-shadow:0 5px 0 #7a5228}
-.botao:hover{box-shadow:0 7px 0 #7a5228}
-.botao:active{box-shadow:0 1px 0 #7a5228}
+.botao:hover{transform:translateY(-2px);box-shadow:0 7px 0 #7a5228}
+.botao:active{transform:translateY(4px);box-shadow:0 1px 0 #7a5228}
 .moldura{border-radius:8px;border:3px solid var(--bronze);outline:1px solid #3a2412}
 
 .ceu{position:relative;height:100svh;min-height:640px;max-height:1000px;background:#120e28 url(assets/pedra.webp) center/cover;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
