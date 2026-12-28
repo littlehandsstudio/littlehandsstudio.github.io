@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Little Hands Studio</title>
-<meta name="claude:search" content="Home page of Little Hands Studio, a Brazilian indie game studio, for its mobile game Zodiac Trek. The opening is a playable line of zodiac heroes that follows the pointer and grows with each star. Below: trailer, hero picker with evolutions, screenshots, press files and contact, in Portuguese, English and Spanish.">
+<meta name="claude:search" content="Home page of Little Hands Studio, a Brazilian indie studio that makes mobile games. The opening is the studio's five-finger hand, whose fingers stretch toward the pointer and play notes. Below: the list of games, each linking to its own page, a short about section with press files, and contact. Portuguese, English and Spanish.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Estúdio brasileiro independente e criador de Zodiac Trek: conduza uma fila de 12 heróis do zodíaco. Grátis no Google Play.">
-<meta name="theme-color" content="#0c0828">
+<meta name="description" content="Little Hands Studio é um estúdio brasileiro independente de jogos de celular. Conheça nossos jogos.">
+<meta name="theme-color" content="#4a1ac4">
 <link rel="canonical" href="https://littlehandsstudio.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://littlehandsstudio.github.io/">
 <meta property="og:title" content="Little Hands Studio">
-<meta property="og:description" content="Mãos pequenas, planos grandes. Conheça Zodiac Trek, grátis no Google Play.">
+<meta property="og:description" content="Mãos pequenas, planos grandes. Estúdio brasileiro independente de jogos de celular.">
 <meta property="og:image" content="https://littlehandsstudio.github.io/assets/marca/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,86 +21,37 @@
 <body>
 <header class="topo">
  <a class="casa" href="#inicio"><img src="marca.svg" alt="" width="29" height="38">Little Hands Studio</a>
- <nav>
-  <a href="#jogo">Zodiac Trek</a><a href="#herois" data-t="nHerois">Heróis</a><a href="#estudio" data-t="nEstudio">Estúdio</a><a href="#contato" data-t="nContato">Contato</a>
- </nav>
+ <nav><a href="#jogos" data-t="nJogos">Jogos</a><a href="#estudio" data-t="nEstudio">Estúdio</a><a href="#contato" data-t="nContato">Contato</a></nav>
  <select id="idioma" aria-label="Idioma / Language"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
- <a class="botao play" href="https://play.google.com/store/apps/details?id=com.littlehandsstudio.zodiactrek" data-t="baixar">Baixar grátis</a>
 </header>
 
 <main>
 <section class="abre" id="inicio">
- <canvas id="fila" aria-hidden="true"></canvas>
- <div class="texto" style="margin-inline:max(var(--lado),calc((100% - 1240px)/2));max-width:none">
+ <div class="miolo">
   <div class="bloco">
    <h1 data-t="h1">Mãos pequenas, planos grandes.</h1>
-   <p data-t="sub">Somos um estúdio brasileiro independente. Nosso jogo é Zodiac Trek: uma fila de heróis do zodíaco contra o cosmos inteiro.</p>
-   <div class="acoes">
-    <a class="botao play" href="https://play.google.com/store/apps/details?id=com.littlehandsstudio.zodiactrek"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19L21 12z"/></svg><span data-t="jogar">Jogar no Google Play</span></a>
-    <a class="outro" href="#trailer" data-t="trailer">Ver o trailer</a>
-   </div>
+   <p data-t="sub">Somos um estúdio brasileiro independente. Criamos jogos de celular, cada um com o seu próprio mundo.</p>
+   <a class="botao" href="#jogos" data-t="ver">Ver os jogos</a>
   </div>
-  <div class="placar"><p id="dica"></p><b id="conta"></b></div>
+  <svg id="mao" viewBox="548 -110 574 950" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d5dcec"/><stop offset="1" stop-color="#a3adc9"/></linearGradient></defs></svg>
  </div>
 </section>
 
-<section class="faixa jogo" id="jogo">
- <div class="miolo">
-  <div class="par">
-   <img src="assets/marca/zodiac-trek.webp" width="1000" height="671" alt="Zodiac Trek">
-   <div>
-    <h2 data-t="jT">O jogo da cobrinha virou batalha</h2>
-    <p data-t="jP">Você conduz o líder com o dedo. Cada herói resgatado entra na fila e ataca sozinho. Fila maior tem mais poder de fogo, e mais corpo para desviar das balas.</p>
-    <a class="botao play" href="https://play.google.com/store/apps/details?id=com.littlehandsstudio.zodiactrek"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.5v19L21 12z"/></svg><span data-t="jogar">Jogar no Google Play</span></a>
-    <p class="nota" data-t="jN">Grátis para Android. Em português, inglês e espanhol. Versão para iPhone nos planos.</p>
-   </div>
-  </div>
-  <ul class="regras">
-   <li><h3 data-t="r1">Resgate</h3><p data-t="r1p">Encontre os doze signos perdidos. Quem você salva decide como a sua fila luta.</p></li>
-   <li><h3 data-t="r2">Desvie</h3><p data-t="r2p">Os chefes usam os poderes de cada signo. Todo golpe avisa no chão antes de cair.</p></li>
-   <li><h3 data-t="r3">Evolua</h3><p data-t="r3p">Cada herói tem três evoluções, com ataque mais forte e armadura nova.</p></li>
-  </ul>
-  <div class="filme" id="trailer"><video id="video" controls playsinline preload="none" poster="assets/video/capa.webp" src="assets/video/trailer-pt.mp4"></video></div>
- </div>
-</section>
-
-<section class="faixa herois" id="herois">
- <div class="miolo">
-  <div class="cab"><h2 data-t="hT">Escolha o seu signo</h2><p data-t="hP">São doze heróis, cada um com ataque e poder próprios. Toque em um deles e veja como ele evolui.</p></div>
-  <div class="palco">
-   <div class="figura"><span id="glifo" aria-hidden="true"></span><img id="arte" width="480" height="480" alt=""></div>
-   <div class="ficha" aria-live="polite">
-    <h3 id="nome"></h3><p class="titulo" id="epiteto"></p>
-    <dl><div><dt data-t="atq">Ataque</dt><dd id="ataque"></dd></div><div><dt data-t="pas">Na fila</dt><dd id="passiva"></dd></div></dl>
-    <div class="niveis" id="niveis"></div>
-   </div>
-  </div>
-  <div class="lista" id="lista"></div>
- </div>
-</section>
-
-<section class="faixa telas" id="telas">
- <div class="miolo"><h2 data-t="tT">Direto do celular</h2><div class="setas"><button id="volta" aria-label="Anterior">‹</button><button id="vai" aria-label="Próxima">›</button></div></div>
- <div class="trilho" id="trilho" tabindex="0"></div>
+<section class="faixa jogos" id="jogos">
+ <div class="miolo"><h2 data-t="jT">Nossos jogos</h2><div class="estante" id="estante"></div></div>
 </section>
 
 <section class="faixa estudio" id="estudio">
  <div class="miolo par">
-  <svg viewBox="560 30 545 800" role="img" aria-label="Little Hands Studio"><path fill="#8a93ab" d="M668 98 702 72 736 98V615L668 574ZM762 69 796 43 830 69V672L762 631ZM856 122 890 96 924 122V361L856 320Z"/><path fill="#0c0828" d="M574 262 608 236 642 262V610L830 723V816L574 662ZM856 362 924 403V545H968V424L1020 318 1082 314 1090 329 1038 466V706L968 748V620H924V776L856 817Z"/></svg>
-  <div>
-   <h2 data-t="eT">Um L, um H e cinco dedos</h2>
-   <p data-t="eP">A mão do nosso logo é feita das iniciais do estúdio. Little Hands Studio é pequeno, independente e brasileiro, e cria jogos de celular com universo próprio.</p>
-   <p data-t="eP2">Zodiac Trek é o nosso jogo atual. Os anúncios são sempre opcionais: você só assiste se quiser um bônus.</p>
-   <div class="imprensa"><h3 data-t="iT">Imprensa e criadores</h3><p data-t="iP">Use estes arquivos em vídeos, matérias e transmissões sobre o jogo.</p>
-    <a href="assets/marca/little-hands-studio.png" target="_blank" rel="noopener" data-t="i1">Logo do estúdio</a><a href="assets/marca/zodiac-trek.png" target="_blank" rel="noopener" data-t="i2">Logo do jogo</a></div>
-  </div>
+  <div><h2 data-t="eT">O estúdio</h2><p data-t="eP">Little Hands Studio é pequeno, independente e feito no Brasil. Desenhamos, programamos e testamos cada jogo no celular, que é onde ele vai ser jogado.</p></div>
+  <div class="imprensa"><h3 data-t="iT">Imprensa e criadores</h3><p data-t="iP">Pode usar estes arquivos em vídeos, matérias e transmissões.</p><ul id="arquivos"></ul></div>
  </div>
 </section>
 
 <section class="faixa contato" id="contato">
  <div class="miolo">
   <div class="par">
-   <div><h2 data-t="cT">Fale com a gente</h2><p data-t="cP">Achou um erro, quer fazer um vídeo ou tem uma ideia para o jogo? Escreva.</p>
+   <div><h2 data-t="cT">Fale com a gente</h2><p data-t="cP">Achou um erro, quer fazer um vídeo ou tem uma ideia? Escreva.</p>
     <div class="email"><a href="mailto:littlehands.gg@gmail.com">littlehands.gg@gmail.com</a><button id="copiar" data-t="copiar">Copiar</button></div></div>
    <ul class="redes">
     <li><a href="https://discord.gg/9MqUhQepB">Discord</a></li><li><a href="https://www.youtube.com/@LittleHandsStudio-i3y">YouTube</a></li>
@@ -112,7 +63,8 @@
  </div>
 </section>
 </main>
-<script src="herois.js"></script>
 <script src="site.js"></script>
+<script src="jogos.js"></script>
+<script src="casa.js"></script>
 </body>
 </html>

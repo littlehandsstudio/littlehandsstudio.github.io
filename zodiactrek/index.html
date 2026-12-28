@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Zodiac Trek</title>
+<meta name="claude:search" content="Game page for Zodiac Trek, a mobile game by Little Hands Studio. The opening is a playable line of zodiac heroes that follows the pointer; four heroes are shown and the other eight stay as silhouettes, as in the game. Below: gameplay clip, hero picker and game modes. Portuguese, English and Spanish.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zodiac Trek: conduza uma fila de heróis do zodíaco e enfrente o cosmos inteiro. Grátis no Google Play.">
+<meta name="theme-color" content="#15102e">
+<link rel="canonical" href="https://littlehandsstudio.github.io/zodiactrek/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlehandsstudio.github.io/zodiactrek/">
+<meta property="og:title" content="Zodiac Trek">
+<meta property="og:description" content="Uma fila de heróis do zodíaco contra o cosmos inteiro. Grátis no Google Play.">
+<meta property="og:image" content="https://littlehandsstudio.github.io/zodiactrek/assets/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+<header class="topo">
+ <a class="casa" href="../"><img src="../marca.svg" alt="" width="29" height="38">Little Hands Studio</a>
+ <nav><a href="#luta" data-t="nJogo">O jogo</a><a href="#herois" data-t="nHerois">Heróis</a><a href="#modos" data-t="nModos">Modos</a></nav>
+ <select id="idioma" aria-label="Idioma / Language"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+</header>
+
+<main>
+<section class="ceu" id="inicio">
+ <div class="roda" aria-hidden="true"></div>
+ <canvas id="fila" aria-hidden="true"></canvas>
+ <div class="texto">
+  <div class="bloco">
+   <h1><img src="assets/logo.webp" width="1000" height="186" alt="Zodiac Trek"></h1>
+   <p data-t="sub">Uma fila de heróis do zodíaco contra o cosmos inteiro.</p>
+   <a class="botao" href="https://play.google.com/store/apps/details?id=com.littlehandsstudio.zodiactrek" data-t="baixar">Baixar no Google Play</a>
+   <p class="nota" data-t="aviso">Esta página mostra a nova versão do jogo, que chega em breve. Hoje a loja ainda tem a anterior.</p>
+  </div>
+  <div class="placar"><p id="dica"></p><b id="conta"></b></div>
+ </div>
+</section>
+
+<section class="faixa luta" id="luta">
+ <div class="miolo par">
+  <div>
+   <h2 data-t="lT">Cada herói salvo entra na fila</h2>
+   <p data-t="lP">Você conduz o líder com o dedo, e quem vem atrás ataca sozinho. Fila maior tem mais poder de fogo, e mais corpo para desviar das balas.</p>
+   <ul class="regras">
+    <li><h3 data-t="r1">Resgate</h3><p data-t="r1p">Encontre os signos perdidos. Quem você salva decide como a fila luta.</p></li>
+    <li><h3 data-t="r2">Desvie</h3><p data-t="r2p">Os chefes usam os poderes de cada signo, e todo golpe avisa no chão antes de cair.</p></li>
+    <li><h3 data-t="r3">Evolua</h3><p data-t="r3p">Os heróis ficam mais fortes e mudam de forma. Como, você descobre jogando.</p></li>
+   </ul>
+  </div>
+  <video id="video" class="moldura" controls muted loop playsinline preload="none" poster="assets/partida.webp" src="assets/partida.mp4" width="720" height="1180"></video>
+ </div>
+</section>
+
+<section class="faixa herois" id="herois">
+ <div class="miolo">
+  <h2 data-t="hT">Quatro já se mostraram</h2>
+  <p data-t="hP">Os outros oito signos estão perdidos no cosmos. Eles só aparecem quando você os encontra no jogo.</p>
+  <div class="palco">
+   <div class="figura"><span id="glifo" aria-hidden="true"></span><img id="arte" width="480" height="480" alt=""></div>
+   <div class="ficha" aria-live="polite">
+    <h3 id="nome"></h3><p class="titulo" id="epiteto"></p>
+    <dl id="poderes"><div><dt data-t="atq">Ataque</dt><dd id="ataque"></dd></div><div><dt data-t="pas">Na fila</dt><dd id="passiva"></dd></div></dl>
+    <div class="formas" id="formas"><div></div><p data-t="fP">Três formas que você libera ao evoluir.</p></div>
+   </div>
+  </div>
+  <div class="lista" id="lista"></div>
+ </div>
+</section>
+
+<section class="faixa modos" id="modos">
+ <div class="miolo">
+  <h2 data-t="mT">Jeitos de jogar</h2>
+  <ul>
+   <li><img class="moldura" src="assets/telas/campanha.webp" width="720" height="960" loading="lazy" alt=""><h3 data-t="m1">Campanha</h3><p data-t="m1p">Fase a fase até os chefes, um para cada signo.</p></li>
+   <li><img class="moldura" src="assets/telas/poderes.webp" width="720" height="960" loading="lazy" alt=""><h3 data-t="m2">Confim Cósmico</h3><p data-t="m2p">Escolha poderes e vá o mais longe que conseguir.</p></li>
+   <li><img class="moldura" src="assets/telas/arena.webp" width="720" height="960" loading="lazy" alt=""><h3 data-t="m3">Arena</h3><p data-t="m3p">Sua fila contra três filas de robôs, por três minutos. Derrube as outras e fique com a coroa.</p></li>
+   <li><img class="moldura" src="assets/telas/duelo.webp" width="720" height="960" loading="lazy" alt=""><h3 data-t="m4">Duelo Fantasma</h3><p data-t="m4p">Noventa segundos contra a partida gravada de outro jogador.</p></li>
+  </ul>
+  <div class="fim">
+   <a class="botao" href="https://play.google.com/store/apps/details?id=com.littlehandsstudio.zodiactrek" data-t="baixar">Baixar no Google Play</a>
+   <p data-t="gratis">Grátis para Android, em português, inglês e espanhol. Os anúncios são opcionais: você só assiste se quiser um bônus.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="rodape"><div class="miolo pe"><a href="../" data-t="volta">Conheça o estúdio</a><a href="../privacidade.html" data-t="priv">Política de privacidade</a></div></footer>
+<script src="../site.js"></script>
+<script src="herois.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

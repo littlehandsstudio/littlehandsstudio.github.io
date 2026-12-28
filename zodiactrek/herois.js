@@ -1,0 +1,16 @@
+// Heróis do Zodiac Trek: nome, título, ataque e passiva em cada idioma.
+// Sem título, ataque e passiva = ainda em segredo (aparece só a silhueta).
+const HEROIS = [
+ {"id": "aries", "g": "♈", "cor": "#b02a1c", "pt": ["Áries", "O Carneiro de Guerra", "Arremessa orbes velozes que castigam quem está à frente.", "A cada inimigo morto com Áries na liderança, ele ataca mais rápido por 3s."], "en": ["Aries", "The War Ram", "Hurls fast orbs that punish whatever stands ahead.", "Each kill while Aries leads makes him attack faster for 3s."], "es": ["Aries", "El Carnero de Guerra", "Lanza orbes veloces que castigan a quien está enfrente.", "Cada enemigo eliminado con Aries al frente lo hace atacar más rápido por 3s."]},
+ {"id": "taurus", "g": "♉", "cor": "#1d7a3a", "pt": ["Touro"], "en": ["Taurus"], "es": ["Tauro"]},
+ {"id": "gemini", "g": "♊", "cor": "#2257c8", "pt": ["Gêmeos"], "en": ["Gemini"], "es": ["Géminis"]},
+ {"id": "cancer", "g": "♋", "cor": "#6b58bd", "pt": ["Câncer"], "en": ["Cancer"], "es": ["Cáncer"]},
+ {"id": "leo", "g": "♌", "cor": "#c8420c", "pt": ["Leão", "A Juba Solar", "Dispara 3 arcos de fogo frontais, no estilo shotgun.", "Executa: inimigos com pouca vida recebem dano amplificado, e a faixa de execução alarga com o nível."], "en": ["Leo", "The Solar Mane", "Fires 3 frontal fire arcs, shotgun-style.", "Execute: low-HP enemies take amplified damage, and the execution window widens with each level."], "es": ["Leo", "La Melena Solar", "Dispara 3 arcos de fuego frontales, estilo escopeta.", "Ejecuta: los enemigos con poca vida reciben daño amplificado, y el margen de ejecución se ensancha con el nivel."]},
+ {"id": "virgo", "g": "♍", "cor": "#96650c", "pt": ["Virgem", "A Donzela das Searas", "Flechas que perfuram o 1º inimigo e ricocheteiam no 2º.", "Acumula acertos e converte o seguinte num crítico garantido."], "en": ["Virgo", "The Maiden of the Harvest", "Arrows that pierce the 1st enemy and ricochet to the 2nd.", "Stacks hits and turns the next one into a guaranteed crit."], "es": ["Virgo", "La Doncella de las Cosechas", "Flechas que perforan al 1º enemigo y rebotan en el 2º.", "Acumula aciertos y convierte el siguiente en un crítico garantizado."]},
+ {"id": "libra", "g": "♎", "cor": "#2b438f", "pt": ["Libra"], "en": ["Libra"], "es": ["Libra"]},
+ {"id": "scorpio", "g": "♏", "cor": "#44700f", "pt": ["Escorpião"], "en": ["Scorpio"], "es": ["Escorpio"]},
+ {"id": "sagittarius", "g": "♐", "cor": "#9c5a0e", "pt": ["Sagitário"], "en": ["Sagittarius"], "es": ["Sagitario"]},
+ {"id": "capricorn", "g": "♑", "cor": "#5d2ba3", "pt": ["Capricórnio"], "en": ["Capricorn"], "es": ["Capricornio"]},
+ {"id": "aquarius", "g": "♒", "cor": "#0a78a8", "pt": ["Aquário", "A Portadora das Águas", "Dispara um raio que encadeia entre até 3 inimigos próximos.", "Chance de transmutar um inimigo atingido em cura ou moeda."], "en": ["Aquarius", "The Bearer of Waters", "Fires a bolt that chains between up to 3 nearby enemies.", "Chance to transmute a struck enemy into healing or a coin."], "es": ["Acuario", "La Portadora de las Aguas", "Dispara un rayo que encadena hasta 3 enemigos cercanos.", "Probabilidad de transmutar a un enemigo golpeado en cura o moneda."]},
+ {"id": "pisces", "g": "♓", "cor": "#12727f", "pt": ["Peixes"], "en": ["Pisces"], "es": ["Piscis"]}
+];
