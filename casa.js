@@ -4,17 +4,17 @@ const TXT = {
  pt: { conhecer: 'Conhecer o jogo', loja: 'Google Play', copiado: 'Copiado' },
  en: {
   nJogos: 'Games', nEstudio: 'Studio', nContato: 'Contact',
-  h1: 'Little hands? In name only.', sub: 'We are an independent Brazilian studio. We make games, each with a world of its own.', ver: 'See the games',
+  h1: 'Your next world is in good hands.', sub: 'We are an independent Brazilian studio. We make games, each with a world of its own.', ver: 'See the games',
   jT: 'Our games', conhecer: 'Explore the game', loja: 'Google Play',
-  eT: 'The studio', eP: 'Little Hands comes from Mãozinha, “little hand” in Portuguese, the nickname of the person who founded the studio. The irony: those hands are huge.',
+  eT: 'The studio', eP: 'Little Hands comes from Mãozinha, “little hand” in Portuguese, the nickname of the person who founded the studio.',
   eP2: 'We are independent and made in Brazil. We draw, code and test every game ourselves, from the first sketch to launch.',
   cT: 'Talk to us', cP: 'Found a bug, want to make a video or have an idea? Write to us.', copiar: 'Copy', copiado: 'Copied', priv: 'Privacy policy'
  },
  es: {
   nJogos: 'Juegos', nEstudio: 'Estudio', nContato: 'Contacto',
-  h1: '¿Manos pequeñas? Solo en el nombre.', sub: 'Somos un estudio brasileño independiente. Creamos juegos, cada uno con su propio mundo.', ver: 'Ver los juegos',
+  h1: 'Tu próximo mundo está en buenas manos.', sub: 'Somos un estudio brasileño independiente. Creamos juegos, cada uno con su propio mundo.', ver: 'Ver los juegos',
   jT: 'Nuestros juegos', conhecer: 'Conocer el juego', loja: 'Google Play',
-  eT: 'El estudio', eP: 'Little Hands viene de Mãozinha, “manita” en portugués, el apodo de quien creó el estudio. La ironía: tiene las manos enormes.',
+  eT: 'El estudio', eP: 'Little Hands viene de Mãozinha, “manita” en portugués, el apodo de quien creó el estudio.',
   eP2: 'Somos independientes y hechos en Brasil. Dibujamos, programamos y probamos cada juego aquí, del primer boceto al lanzamiento.',
   cT: 'Habla con nosotros', cP: '¿Encontraste un error, quieres hacer un video o tienes una idea? Escríbenos.', copiar: 'Copiar', copiado: 'Copiado', priv: 'Política de privacidad'
  }
