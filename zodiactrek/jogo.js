@@ -76,8 +76,14 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
 const area = $('inicio'), tela = $('fila'), c = tela.getContext('2d');
 const parado = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ORDEM = ['aries', 'leo', 'virgo', 'aquarius', 'cancer', 'scorpio', 'gemini', 'taurus', 'pisces', 'capricorn', 'libra', 'sagittarius'];
-const FIG = ORDEM.map(id => { const i = new Image(); i.src = `assets/fila/${id}.webp`; i.onload = () => parado && desenha(0); return i; });
+/* cada folha só é baixada quando o herói está perto de entrar na fila */
+const FIG = ORDEM.map(() => new Image());
+function carrega() { for (let i = 0; i < Math.min(12, qtd + 2); i++) if (!FIG[i].src) { FIG[i].onload = () => parado && desenha(0); FIG[i].src = `assets/andando/${ORDEM[i]}.webp`; } }
+carrega();
 const chegada = ORDEM.map(() => 0);
+/* cada folha tem 4 passos em 3 direções: de frente, para a direita (espelhada vira esquerda) e de costas */
+const QW = 192, QH = 212, PE = 202, vira = ORDEM.map(() => ({ linha: 0, lado: 1 }));
+let andou = 0, parouEm = 0;
 let W, H, alt, passo, zona, trilha = [], cab, ang, estrela, dedo = null, ultimo = 0, visto = true, antes = 0;
 
 function mede() {
@@ -133,10 +139,17 @@ function desenha(t) {
  q.sort((a, b) => a.y - b.y);
  for (const { i, x, y } of q) {
   const f = FIG[i]; if (!f.complete || !f.naturalWidth) continue;
-  const nasce = Math.min(1, (t - chegada[i]) / 350), e = (i ? 1 : 1.22) * (chegada[i] ? .3 + .7 * nasce : 1);
-  const h = alt * e, w = h * f.naturalWidth / f.naturalHeight, pulo = parado ? 0 : Math.abs(Math.sin(t / 150 + i * .9)) * alt * .05;
-  c.fillStyle = 'rgba(4,2,24,.45)'; c.beginPath(); c.ellipse(x, y, w * .3, h * .08, 0, 0, 7); c.fill();
-  c.drawImage(f, x - w / 2, y - h * .94 - pulo, w, h);
+  const nasce = Math.min(1, (t - chegada[i]) / 350), e = alt / 128 * (i ? 1 : 1.16) * (chegada[i] ? .3 + .7 * nasce : 1);
+  const k = Math.round(i * passo / 4), a = trilha[Math.max(0, Math.min(trilha.length - 1, k) - 5)], b = trilha[Math.min(trilha.length - 1, k + 5)];
+  const dx = a.x - b.x, dy = a.y - b.y, v = vira[i];
+  /* a folga evita que o herói fique trocando de direção na diagonal */
+  if (Math.abs(dx) > Math.abs(dy) * (v.linha === 1 ? .75 : 1.3)) { v.linha = 1; v.lado = dx < 0 ? -1 : 1; }
+  else if (dx || dy) { v.linha = dy < 0 ? 2 : 0; v.lado = 1; }
+  const andando = !parado && t - parouEm < 120, col = andando ? Math.floor(andou / (alt * .36) + i) % 4 : 1;
+  c.fillStyle = 'rgba(4,2,24,.45)'; c.beginPath(); c.ellipse(x, y, 34 * e, 10 * e, 0, 0, 7); c.fill();
+  c.save(); c.translate(x, y); c.scale(v.lado * e, e);
+  c.drawImage(f, col * QW, v.linha * QH, QW, QH, -QW / 2, -PE, QW, QH);
+  c.restore();
  }
 }
 function quadro(t) {
@@ -149,13 +162,14 @@ function quadro(t) {
  let g = Math.atan2(dy, dx) - ang; g = Math.atan2(Math.sin(g), Math.cos(g));
  ang += Math.max(-1, Math.min(1, g)) * Math.min(1, dt * (alvo === dedo ? 11 : 4.2));
  if (d > 6) {
+  andou += v * dt; if (v > alt * .12) parouEm = t;
   cab.x += Math.cos(ang) * v * dt; cab.y += Math.sin(ang) * v * dt;
   let u = trilha[0], r = Math.hypot(cab.x - u.x, cab.y - u.y);
   while (r >= 4) { u = { x: u.x + (cab.x - u.x) * 4 / r, y: u.y + (cab.y - u.y) * 4 / r }; trilha.unshift(u); r -= 4; }
   trilha.length = Math.min(trilha.length, Math.ceil(13 * passo / 4));
  }
  if (Math.hypot(estrela.x - cab.x, estrela.y - cab.y) < alt * .55) {
-  if (qtd < 12) { chegada[qtd] = t; qtd++; placar(); }
+  if (qtd < 12) { chegada[qtd] = t; qtd++; placar(); carrega(); }
   novaEstrela();
  }
  desenha(t); requestAnimationFrame(quadro);

@@ -32,7 +32,7 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 /* abertura: a mão do estúdio */
 .abre{background:var(--violeta);overflow:hidden}
 .abre .miolo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:center;min-height:min(100svh,900px);padding:84px var(--lado) 32px;max-width:calc(1240px + 2*var(--lado))}
-.abre h1{font-size:clamp(46px,6.4vw,92px)}
+.abre h1{font-size:clamp(46px,6.2vw,84px)}
 .abre p{margin:22px 0 30px;font-size:clamp(18px,1.6vw,21px);max-width:36ch}
 #mao{display:block;height:min(80svh,740px);width:100%;overflow:visible}
 #mao path{cursor:pointer}

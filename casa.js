@@ -4,17 +4,17 @@ const TXT = {
  pt: { conhecer: 'Conhecer o jogo', loja: 'Google Play', logoEstudio: 'Logo do estúdio', logoJogo: 'Logo de ', copiado: 'Copiado' },
  en: {
   nJogos: 'Games', nEstudio: 'Studio', nContato: 'Contact',
-  h1: 'Little hands, big plans.', sub: 'We are an independent Brazilian studio. We make mobile games, each with a world of its own.', ver: 'See the games',
+  h1: 'Little hands, big plans.', sub: 'We are an independent Brazilian studio. We make games, each with a world of its own.', ver: 'See the games',
   jT: 'Our games', conhecer: 'Explore the game', loja: 'Google Play',
-  eT: 'The studio', eP: 'Little Hands Studio is small, independent and made in Brazil. We draw, code and test every game on the phone, which is where it will be played.',
+  eT: 'The studio', eP: 'Little Hands Studio is small, independent and made in Brazil. We draw, code and test every game ourselves, from the first sketch to launch.',
   iT: 'Press and creators', iP: 'Feel free to use these files in videos, articles and streams.', logoEstudio: 'Studio logo', logoJogo: 'Logo: ',
   cT: 'Talk to us', cP: 'Found a bug, want to make a video or have an idea? Write to us.', copiar: 'Copy', copiado: 'Copied', priv: 'Privacy policy'
  },
  es: {
   nJogos: 'Juegos', nEstudio: 'Estudio', nContato: 'Contacto',
-  h1: 'Manos pequeñas, planes grandes.', sub: 'Somos un estudio brasileño independiente. Creamos juegos de celular, cada uno con su propio mundo.', ver: 'Ver los juegos',
+  h1: 'Manos pequeñas, planes grandes.', sub: 'Somos un estudio brasileño independiente. Creamos juegos, cada uno con su propio mundo.', ver: 'Ver los juegos',
   jT: 'Nuestros juegos', conhecer: 'Conocer el juego', loja: 'Google Play',
-  eT: 'El estudio', eP: 'Little Hands Studio es pequeño, independiente y hecho en Brasil. Dibujamos, programamos y probamos cada juego en el celular, que es donde se va a jugar.',
+  eT: 'El estudio', eP: 'Little Hands Studio es pequeño, independiente y hecho en Brasil. Dibujamos, programamos y probamos cada juego aquí, del primer boceto al lanzamiento.',
   iT: 'Prensa y creadores', iP: 'Puedes usar estos archivos en videos, notas y transmisiones.', logoEstudio: 'Logo del estudio', logoJogo: 'Logo de ',
   cT: 'Habla con nosotros', cP: '¿Encontraste un error, quieres hacer un video o tienes una idea? Escríbenos.', copiar: 'Copiar', copiado: 'Copiado', priv: 'Política de privacidad'
  }
