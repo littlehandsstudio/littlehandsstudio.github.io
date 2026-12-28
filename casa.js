@@ -1,28 +1,25 @@
 {
 const $ = id => document.getElementById(id);
 const TXT = {
- pt: { conhecer: 'Conhecer o jogo', loja: 'Google Play', logoEstudio: 'Logo do estúdio', logoJogo: 'Logo de ', copiado: 'Copiado' },
+ pt: { conhecer: 'Conhecer o jogo', loja: 'Google Play', copiado: 'Copiado' },
  en: {
   nJogos: 'Games', nEstudio: 'Studio', nContato: 'Contact',
   h1: 'Little hands, big plans.', sub: 'We are an independent Brazilian studio. We make games, each with a world of its own.', ver: 'See the games',
   jT: 'Our games', conhecer: 'Explore the game', loja: 'Google Play',
-  eT: 'The studio', eP: 'Little Hands Studio is small, independent and made in Brazil. We draw, code and test every game ourselves, from the first sketch to launch.',
-  iT: 'Press and creators', iP: 'Feel free to use these files in videos, articles and streams.', logoEstudio: 'Studio logo', logoJogo: 'Logo: ',
+  eT: 'The studio', eP: 'Little Hands Studio is independent and made in Brazil. We draw, code and test every game ourselves, from the first sketch to launch.',
   cT: 'Talk to us', cP: 'Found a bug, want to make a video or have an idea? Write to us.', copiar: 'Copy', copiado: 'Copied', priv: 'Privacy policy'
  },
  es: {
   nJogos: 'Juegos', nEstudio: 'Estudio', nContato: 'Contacto',
   h1: 'Manos pequeñas, planes grandes.', sub: 'Somos un estudio brasileño independiente. Creamos juegos, cada uno con su propio mundo.', ver: 'Ver los juegos',
   jT: 'Nuestros juegos', conhecer: 'Conocer el juego', loja: 'Google Play',
-  eT: 'El estudio', eP: 'Little Hands Studio es pequeño, independiente y hecho en Brasil. Dibujamos, programamos y probamos cada juego aquí, del primer boceto al lanzamiento.',
-  iT: 'Prensa y creadores', iP: 'Puedes usar estos archivos en videos, notas y transmisiones.', logoEstudio: 'Logo del estudio', logoJogo: 'Logo de ',
+  eT: 'El estudio', eP: 'Little Hands Studio es independiente y hecho en Brasil. Dibujamos, programamos y probamos cada juego aquí, del primer boceto al lanzamiento.',
   cT: 'Habla con nosotros', cP: '¿Encontraste un error, quieres hacer un video o tienes una idea? Escríbenos.', copiar: 'Copiar', copiado: 'Copiado', priv: 'Política de privacidad'
  }
 };
 Site.iniciar(TXT, () => {
  const t = Site.txt;
  $('estante').innerHTML = JOGOS.map(j => `<article style="--fundo:${j.fundo}"><img class="capa" src="${j.capa}" width="1600" height="900" alt=""><div class="sobre"><h3><img src="${j.logo}" alt="${j.nome}"></h3><p>${j[Site.lingua]}</p><div class="acoes"><a class="botao" href="${j.pagina}">${t.conhecer}</a><a class="outro" href="${j.loja}">${t.loja}</a></div></div></article>`).join('');
- $('arquivos').innerHTML = `<li><a href="assets/marca/little-hands-studio.png" target="_blank" rel="noopener">${t.logoEstudio}</a></li>` + JOGOS.map(j => `<li><a href="${j.logoImprensa}" target="_blank" rel="noopener">${t.logoJogo}${j.nome}</a></li>`).join('');
 });
 $('copiar').onclick = async e => {
  try { await navigator.clipboard.writeText('littlehands.gg@gmail.com'); e.target.textContent = Site.txt.copiado; } catch {}
