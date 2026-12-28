@@ -17,7 +17,7 @@ const TXT = {
   atq: 'Attack', pas: 'In the line', fP: 'Three forms you unlock by evolving.',
   segredo: 'Still lost in the cosmos', segredoP: 'Find this sign in the game to learn who it is.', oculto: 'secret',
   mT: 'Ways to play', m1: 'Campaign', m1p: 'Stage by stage to the bosses, one for each sign.', m2: 'Cosmic Edge', m2p: 'Pick powers and go as far as you can.',
-  m3: 'Arena', m3p: 'Your line against three robot lines, for three minutes. Take the others down and keep the crown.', m4: 'Ghost Duel', m4p: 'Ninety seconds against another player’s recorded run.',
+  m3: 'Arena', m3p: 'Four lines, three minutes and one crown. Take your rivals down and keep it.', m4: 'Ghost Duel', m4p: 'Ninety seconds against the ghost of a real player.',
   gratis: 'Free on Android, in English, Portuguese and Spanish. Ads are optional: you only watch one if you want a bonus.', volta: 'Meet the studio', priv: 'Privacy policy',
   dicaMouse: 'Move the mouse to lead the line. Each star calls a hero.', dicaToque: 'Drag to lead the line. Each star calls a hero.', cheia: 'Full line! In the game, enemies shoot back.'
  },
@@ -33,7 +33,7 @@ const TXT = {
   atq: 'Ataque', pas: 'En la fila', fP: 'Tres formas que liberas al evolucionar.',
   segredo: 'Aún perdido en el cosmos', segredoP: 'Encuentra este signo en el juego para descubrir quién es.', oculto: 'en secreto',
   mT: 'Formas de jugar', m1: 'Campaña', m1p: 'Fase a fase hasta los jefes, uno por cada signo.', m2: 'Confín Cósmico', m2p: 'Elige poderes y llega lo más lejos que puedas.',
-  m3: 'Arena', m3p: 'Tu fila contra tres filas de robots, durante tres minutos. Derriba a las demás y quédate con la corona.', m4: 'Duelo Fantasma', m4p: 'Noventa segundos contra la partida grabada de otro jugador.',
+  m3: 'Arena', m3p: 'Cuatro filas, tres minutos y una corona. Derriba a tus rivales y quédate con ella.', m4: 'Duelo Fantasma', m4p: 'Noventa segundos contra el fantasma de un jugador real.',
   gratis: 'Gratis para Android, en español, portugués e inglés. Los anuncios son opcionales: solo ves uno si quieres un bono.', volta: 'Conoce el estudio', priv: 'Política de privacidad',
   dicaMouse: 'Mueve el mouse para guiar la fila. Cada estrella llama a un héroe.', dicaToque: 'Arrastra para guiar la fila. Cada estrella llama a un héroe.', cheia: '¡Fila completa! En el juego, los enemigos responden.'
  }
