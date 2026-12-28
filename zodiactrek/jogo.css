@@ -88,3 +88,36 @@ h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(32px,4.4
  .lista{grid-template-columns:repeat(4,minmax(0,1fr))}
  .modos h3{font-size:19px}
 }
+
+/* computador: tudo cerca de 18% mais contido; o celular fica com os tamanhos de cima */
+@media(min-width:901px){
+ h2{font-size:clamp(28px,3.6vw,44px)}
+ .botao{font-size:16px}
+ .ceu{min-height:540px;max-height:820px}
+ .roda{width:min(94svh,900px)}
+ .ceu .texto{max-width:1020px;margin-inline:max(var(--lado),calc((100% - 1020px)/2));padding-top:56px}
+ .ceu .bloco{width:min(100%,440px)}
+ .ceu p{margin:20px 0 24px;font-size:19px}
+ .ceu .nota{margin-top:20px;font-size:15px}
+ .ceu .placar p{font-size:15px}
+ .placar b{font-size:23px}
+ .luta h2+p{margin-top:16px;font-size:17px}
+ .luta video{max-width:290px}
+ .regras{margin-top:32px;gap:18px}
+ .regras h3{font-size:20px}
+ .herois h2+p{font-size:17px}
+ .palco{min-height:430px;margin:12px 0 26px}
+ .figura{max-height:410px}
+ .figura::before{width:min(84%,350px)}
+ .figura span{font-size:clamp(180px,23vw,290px)}
+ .figura img{width:min(92%,370px)}
+ .ficha h3{font-size:clamp(34px,4.1vw,52px)}
+ .ficha .titulo{font-size:18px;margin-bottom:18px}
+ .ficha dl{margin-bottom:22px;gap:12px}
+ .ficha dt{font-size:17px}
+ .formas img{width:76px}
+ .lista img{max-width:70px}
+ .modos ul{gap:clamp(16px,2vw,26px);margin-top:30px}
+ .modos h3{font-size:19px;margin-top:14px}
+}
+@media(min-width:901px) and (max-width:1100px){.lista{gap:5px}.lista button{font-size:11px}}

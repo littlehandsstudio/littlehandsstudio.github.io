@@ -93,3 +93,30 @@ button,select{font:inherit;color:inherit;cursor:pointer}
  .topo nav{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* computador: tudo cerca de 18% mais contido; o celular fica com os tamanhos de cima */
+@media(min-width:901px){
+ body{font-size:16px}
+ h2{font-size:clamp(28px,3.4vw,42px)}
+ .faixa{padding-block:clamp(56px,7vw,100px)}
+ .miolo{max-width:1020px}
+ .topo{height:56px}
+ .topo .casa{font-size:15px}
+ .topo img{height:30px}
+ .topo nav a,.topo select{font-size:15px}
+ .topo select{height:38px}
+ .botao{min-height:46px;padding:8px 24px;font-size:15px}
+ .outro{min-height:46px}
+ .abre .miolo{min-height:520px;max-height:800px;padding-top:56px;max-width:calc(1020px + 2*var(--lado))}
+ .abre h1{font-size:clamp(36px,4.1vw,56px)}
+ .abre p{margin:20px 0 28px;font-size:17px}
+ .estante{gap:24px;margin-top:32px}
+ .estante h3 img{width:min(100%,290px)}
+ .estante article:only-child .capa{min-height:460px}
+ .estudio p{font-size:clamp(19px,1.8vw,24px)}
+ .estudio p+p{margin-top:20px;font-size:16px}
+ .email a{font-size:20px}
+ .email button{min-height:40px}
+ .redes a{min-height:52px;font-size:17px}
+ .pe{margin-top:clamp(48px,6vw,84px);font-size:14px}
+}
