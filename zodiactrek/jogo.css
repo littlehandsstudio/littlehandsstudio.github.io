@@ -33,14 +33,15 @@ h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(32px,4.4
 .regras{margin:40px 0 0;padding:0;list-style:none;display:grid;gap:22px}
 .regras h3{font-size:24px;margin-bottom:4px}
 
-.herois{background:#0a3a55 url(assets/pedra.webp) center/cover;background-blend-mode:luminosity}
+/* --cor é a cor do signo: a do escolhido na seção, a própria em cada cartão */
+.herois{background:color-mix(in oklab,var(--cor) 34%,#0d0a18);transition:background-color .35s}
 .herois h2+p{margin-top:16px;font-size:19px}
 .palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,64px);align-items:center;margin:20px 0 32px;min-height:520px}
 .figura{position:relative;display:grid;place-items:center;aspect-ratio:1;max-height:500px;width:100%}
-.figura::before{content:"";position:absolute;width:min(84%,430px);aspect-ratio:1;border-radius:50%;background:#1d6a8a;box-shadow:inset 0 0 0 3px var(--bronze)}
+.figura::before{content:"";position:absolute;width:min(84%,430px);aspect-ratio:1;border-radius:50%;background:var(--cor);transition:background-color .35s;box-shadow:inset 0 0 0 3px var(--bronze)}
 .figura span{position:absolute;font:700 clamp(200px,28vw,350px)/1 Signos;color:rgb(255 217 138/.22)}
 .figura img{position:relative;width:min(92%,450px);height:auto}
-.escondido .figura::before{background:#6a5a2e}
+.escondido .figura::before{background:color-mix(in oklab,var(--cor) 62%,#2a2438)}
 .ficha h3{font-size:clamp(40px,5vw,64px)}
 .ficha .titulo{font-size:21px;font-weight:700;margin:4px 0 22px}
 .ficha dl{margin:0 0 26px;display:grid;gap:14px}
@@ -48,10 +49,10 @@ h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(32px,4.4
 .ficha dd{margin:2px 0 0;max-width:46ch}
 .escondido .ficha dt,.escondido #poderes div+div{display:none}
 .formas div{display:flex;gap:10px;margin-bottom:10px}
-.formas img{width:92px;padding:6px;border-radius:8px;background:#1d6a8a;border:2px solid var(--bronze)}
+.formas img{width:92px;padding:6px;border-radius:8px;background:var(--cor);border:2px solid var(--bronze)}
 .lista{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
-.lista button{border:2px solid transparent;border-radius:8px;padding:6px 2px 8px;background:#1d6a8a;font-size:13px;font-weight:700;line-height:1.2;overflow:hidden}
-.lista .oculto{background:rgb(255 255 255/.16)}
+.lista button{border:2px solid transparent;border-radius:8px;padding:6px 2px 8px;background:var(--cor);font-size:13px;font-weight:700;line-height:1.2;overflow:hidden}
+.lista .oculto{background:color-mix(in oklab,var(--cor) 48%,#1c1830)}
 .lista img{width:100%;max-width:84px;margin:auto}
 .lista button:hover{border-color:var(--bronze)}
 .lista button[aria-pressed=true]{border-color:var(--ouro);color:var(--ouro)}

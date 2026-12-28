@@ -43,10 +43,11 @@ let heroi = 0, qtd = 5;
 
 /* ---------- heróis: quem não tem título no herois.js aparece só em silhueta ---------- */
 const arte = (h, n) => `assets/herois/${h.id}${n}.webp`;
-$('lista').innerHTML = HEROIS.map(h => `<button${h.pt[1] ? '' : ' class="oculto"'}><img src="${arte(h, 0)}" width="84" height="84" alt="" loading="lazy"><span></span></button>`).join('');
+$('lista').innerHTML = HEROIS.map(h => `<button${h.pt[1] ? '' : ' class="oculto"'} style="--cor:${h.cor}"><img src="${arte(h, 0)}" width="84" height="84" alt="" loading="lazy"><span></span></button>`).join('');
 const botoes = [...$('lista').children];
 function mostraHeroi() {
  const h = HEROIS[heroi], [nome, titulo, ataque, passiva] = h[Site.lingua], t = Site.txt;
+ $('herois').style.setProperty('--cor', h.cor);
  $('herois').classList.toggle('escondido', !titulo);
  $('glifo').textContent = h.g + '\uFE0E';
  $('arte').src = arte(h, 0); $('arte').alt = titulo ? nome : `${nome}, ${t.oculto}`;
@@ -90,9 +91,9 @@ function mede() {
  const r = area.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2);
  W = r.width; H = r.height; tela.width = W * k; tela.height = H * k; c.setTransform(k, 0, 0, k, 0, 0);
  const fino = W <= 900, base = area.querySelector('.bloco').getBoundingClientRect().bottom - r.top;
- alt = fino ? Math.min(100, 50 + W * .065) : Math.min(128, H * .16); passo = alt * .68;
+ alt = fino ? Math.min(72, 38 + W * .05) : Math.min(86, H * .11); passo = alt * .72;
  zona = fino ? { x0: 50, x1: W - 50, y0: Math.min(base + alt, H - 220), y1: H - 112 }
-             : { x0: W * .56, x1: W - 80, y0: 64 + alt, y1: H - 110 };
+             : { x0: Math.max(W * .5, area.querySelector('h1 img').getBoundingClientRect().right - r.left + alt), x1: W - 60, y0: 64 + alt, y1: H - 110 };
  /* começa já desenhada em S, dentro da zona livre */
  trilha = [];
  const w = zona.x1 - zona.x0, h = zona.y1 - zona.y0, voltas = fino ? 1 : 1.5;
@@ -174,7 +175,12 @@ function quadro(t) {
  }
  desenha(t); requestAnimationFrame(quadro);
 }
-const guia = e => { const r = area.getBoundingClientRect(); dedo = { x: e.clientX - r.left, y: e.clientY - r.top }; ultimo = performance.now(); };
+const guia = e => {
+ const r = area.getBoundingClientRect();
+ /* a fila não passa por cima do logo nem dos textos */
+ dedo = { x: Math.max(zona.x0, Math.min(W - 30, e.clientX - r.left)), y: Math.max(zona.y0 - alt * .3, Math.min(H - 30, e.clientY - r.top)) };
+ ultimo = performance.now();
+};
 area.addEventListener('pointermove', guia); area.addEventListener('pointerdown', guia);
 let largura = 0;
 const tamanho = new ResizeObserver(() => { if (area.clientWidth !== largura) { largura = area.clientWidth; mede(); if (parado) desenha(0); } });
