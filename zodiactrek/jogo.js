@@ -16,7 +16,7 @@ const TXT = {
   hT: 'Four have shown themselves', hP: 'The other eight signs are lost in the cosmos. They only appear when you find them in the game.',
   atq: 'Attack', pas: 'In the line', fP: 'Three forms you unlock by evolving.',
   segredo: 'Still lost in the cosmos', segredoP: 'Find this sign in the game to learn who it is.', oculto: 'secret',
-  mT: 'Ways to play', m1: 'Campaign', m1p: 'Stage by stage to the bosses, one for each sign.', m2: 'Cosmic Reach', m2p: 'Pick powers and go as far as you can.',
+  mT: 'Ways to play', m1: 'Campaign', m1p: 'Stage by stage to the bosses, one for each sign.', m2: 'Cosmic Edge', m2p: 'Pick powers and go as far as you can.',
   m3: 'Arena', m3p: 'Your line against three robot lines, for three minutes. Take the others down and keep the crown.', m4: 'Ghost Duel', m4p: 'Ninety seconds against another player’s recorded run.',
   gratis: 'Free on Android, in English, Portuguese and Spanish. Ads are optional: you only watch one if you want a bonus.', volta: 'Meet the studio', priv: 'Privacy policy',
   dicaMouse: 'Move the mouse to lead the line. Each star calls a hero.', dicaToque: 'Drag to lead the line. Each star calls a hero.', cheia: 'Full line! In the game, enemies shoot back.'
@@ -62,7 +62,10 @@ function placar() {
  $('conta').textContent = `${qtd}/12`;
  $('dica').textContent = qtd === 12 ? Site.txt.cheia : toque ? Site.txt.dicaToque : Site.txt.dicaMouse;
 }
-Site.iniciar(TXT, () => { mostraHeroi(); placar(); });
+Site.iniciar(TXT, () => {
+ mostraHeroi(); placar();
+ for (const i of document.querySelectorAll('[data-tela]')) i.src = `assets/telas/${Site.lingua}-${i.dataset.tela}.webp`;
+});
 
 /* o vídeo toca sozinho, sem som, só enquanto está na tela */
 const video = $('video');

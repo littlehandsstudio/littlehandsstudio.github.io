@@ -29,7 +29,7 @@ h2{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(32px,4.4
 .luta{background:#1c1638}
 .luta .par{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
 .luta h2+p{margin-top:20px;font-size:20px}
-.luta video{display:block;width:100%;max-width:430px;height:auto;margin:auto;background:#000}
+.luta video{display:block;width:100%;max-width:350px;height:auto;margin:auto;background:#000}
 .regras{margin:40px 0 0;padding:0;list-style:none;display:grid;gap:22px}
 .regras h3{font-size:24px;margin-bottom:4px}
 
